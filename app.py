@@ -418,7 +418,7 @@ with tab_competitors:
             
             fig = px.pie(
                 comp_sent,
-                values='count',
+                values='Count',
                 names='Sentiment',
                 color='Sentiment',
                 color_discrete_map={'Positive': '#10B981', 'Negative': '#EF4444', 'Neutral': '#64748B'},
