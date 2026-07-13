@@ -25,14 +25,41 @@ st.markdown("""
     /* Sleek gradient background */
     .stApp {
         background: radial-gradient(circle at 10% 20%, rgba(18, 16, 28, 1) 0%, rgba(10, 10, 15, 1) 100%);
-        color: #E2E8F0;
+        color: #F1F5F9; /* Bright font color for main body */
     }
     
-    /* Sidebar styling */
+    /* Sidebar text, headers, and control visibility */
     section[data-testid="stSidebar"] {
-        background-color: rgba(18, 18, 28, 0.8) !important;
+        background-color: rgba(22, 22, 37, 0.95) !important;
         backdrop-filter: blur(10px);
-        border-right: 1px solid rgba(255, 255, 255, 0.05);
+        border-right: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    
+    section[data-testid="stSidebar"] label, 
+    section[data-testid="stSidebar"] p, 
+    section[data-testid="stSidebar"] h2 {
+        color: #F8FAFC !important;
+        font-weight: 600 !important;
+    }
+    
+    /* Tabs visibility styling */
+    button[data-baseweb="tab"] {
+        color: #94A3B8 !important;
+        font-size: 1.05rem !important;
+        font-weight: 600 !important;
+        background-color: transparent !important;
+        border: none !important;
+        padding: 10px 20px !important;
+        margin-right: 5px !important;
+    }
+    
+    button[data-baseweb="tab"][aria-selected="true"] {
+        color: #FFD93D !important;
+        border-bottom: 2px solid #FFD93D !important;
+    }
+
+    button[data-baseweb="tab"]:hover {
+        color: #F8FAFC !important;
     }
     
     /* Headers styling */
@@ -46,8 +73,8 @@ st.markdown("""
     
     /* Glassmorphic Cards */
     .glass-card {
-        background: rgba(255, 255, 255, 0.03);
-        border: 1px solid rgba(255, 255, 255, 0.05);
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.08);
         border-radius: 16px;
         padding: 24px;
         backdrop-filter: blur(8px);
@@ -58,12 +85,12 @@ st.markdown("""
     
     .glass-card:hover {
         transform: translateY(-4px);
-        border-color: rgba(255, 255, 255, 0.1);
+        border-color: rgba(255, 255, 255, 0.15);
     }
     
     /* Subtext colors */
     .text-muted {
-        color: #94A3B8;
+        color: #CBD5E1;
         font-size: 0.9rem;
     }
     
@@ -79,7 +106,7 @@ st.markdown("""
     /* Custom status badges */
     .badge-positive {
         background-color: rgba(16, 185, 129, 0.2);
-        color: #10B981;
+        color: #34D399;
         padding: 4px 10px;
         border-radius: 8px;
         font-size: 0.8rem;
@@ -87,7 +114,7 @@ st.markdown("""
     }
     .badge-negative {
         background-color: rgba(239, 68, 68, 0.2);
-        color: #EF4444;
+        color: #F87171;
         padding: 4px 10px;
         border-radius: 8px;
         font-size: 0.8rem;
@@ -95,7 +122,7 @@ st.markdown("""
     }
     .badge-neutral {
         background-color: rgba(100, 116, 139, 0.2);
-        color: #94A3B8;
+        color: #CBD5E1;
         padding: 4px 10px;
         border-radius: 8px;
         font-size: 0.8rem;
@@ -238,17 +265,19 @@ with tab_overview:
             name='Original (Dirty Data)',
             x=comparison_df['Sentiment'],
             y=comparison_df['Original Count'],
-            marker_color='rgba(239, 68, 68, 0.4)',
-            bordercolor='rgba(239, 68, 68, 1)',
-            borderwidth=1.5
+            marker=dict(
+                color='rgba(239, 68, 68, 0.5)',
+                line=dict(color='rgba(239, 68, 68, 1)', width=1.5)
+            )
         ))
         fig.add_trace(go.Bar(
             name='Corrected (Cleaned)',
             x=comparison_df['Sentiment'],
             y=comparison_df['Corrected Count'],
-            marker_color='rgba(16, 185, 129, 0.8)',
-            bordercolor='rgba(16, 185, 129, 1)',
-            borderwidth=1.5
+            marker=dict(
+                color='rgba(16, 185, 129, 0.8)',
+                line=dict(color='rgba(16, 185, 129, 1)', width=1.5)
+            )
         ))
         fig.update_layout(
             barmode='group',
